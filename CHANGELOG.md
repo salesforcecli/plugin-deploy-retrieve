@@ -1,3 +1,9 @@
+## [4.4.7](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.6...4.4.7) (2026-11-30)
+
+### Bug Fixes
+
+- default validate test-level to RunSpecifiedTests when --tests set ([#1650](https://github.com/salesforcecli/plugin-deploy-retrieve/issues/1650)) ([4b72e46](https://github.com/salesforcecli/plugin-deploy-retrieve/commit/4b72e4675154a078fb5376ed687fe374aa591901))
+
 ## [4.4.6](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.5...4.4.6) (2026-11-28)
 
 ### Bug Fixes
