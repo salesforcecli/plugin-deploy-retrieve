@@ -14,11 +14,19 @@
  * limitations under the License.
  */
 
-import { DeployResult, RequestStatus } from '@salesforce/source-deploy-retrieve';
+import { join } from 'node:path';
+import {
+  ComponentSet,
+  DeployResult,
+  RegistryAccess,
+  RequestStatus,
+  VirtualTreeContainer,
+} from '@salesforce/source-deploy-retrieve';
+import { SourceTracking } from '@salesforce/source-tracking';
 import { expect } from 'chai';
 import sinon from 'sinon';
 import { ConfigAggregator } from '@salesforce/core';
-import { determineExitCode, resolveApi, validateTests } from '../../src/utils/deploy.js';
+import { buildComponentSet, determineExitCode, resolveApi, validateTests } from '../../src/utils/deploy.js';
 import { API, TestLevel } from '../../src/utils/types.js';
 import { ConfigVars } from '../../src/configMeta.js';
 
@@ -147,6 +155,66 @@ describe('deploy utils', () => {
       const deployResult = { response: { status: RequestStatus.Canceling } } as unknown as DeployResult;
       const actual = determineExitCode(deployResult);
       expect(actual).to.equal(69);
+    });
+  });
+
+  describe('buildComponentSet with no flags', () => {
+    const registry = new RegistryAccess();
+    const d360Dir = join('force-app', 'd360');
+    const d360Files = (
+      componentType: string,
+      componentName: string,
+      dataspaceName?: string,
+      deploysWith: Array<{ componentType: string; name: string }> = []
+    ): Array<{ name: string; data: Buffer }> => [
+      { name: `${componentName}.json`, data: Buffer.from('{}') },
+      {
+        name: `${componentName}.meta.json`,
+        data: Buffer.from(JSON.stringify({ componentType, componentName, dataspaceName, deploysWith })),
+      },
+    ];
+    // A changed Data Lake Object that deploys with a Data Model Object in the default dataspace.
+    const tree = new VirtualTreeContainer([
+      { dirPath: 'force-app', children: ['d360'] },
+      { dirPath: d360Dir, children: ['dataLakeObjects', 'dataspace'] },
+      {
+        dirPath: join(d360Dir, 'dataLakeObjects'),
+        children: d360Files('DataLakeObject', 'myDlo__dll', undefined, [
+          { componentType: 'DataModelObject', name: 'myDmo__dlm' },
+        ]),
+      },
+      { dirPath: join(d360Dir, 'dataspace'), children: ['default'] },
+      { dirPath: join(d360Dir, 'dataspace', 'default'), children: ['dataModelObjects'] },
+      {
+        dirPath: join(d360Dir, 'dataspace', 'default', 'dataModelObjects'),
+        children: d360Files('DataModelObject', 'myDmo__dlm', 'default'),
+      },
+    ]);
+
+    const fromLocalChanges = (fsPaths: string[]): Promise<ComponentSet> =>
+      buildComponentSet({}, {
+        registry,
+        localChangesAsComponentSet: () => Promise.resolve([ComponentSet.fromSource({ fsPaths, tree, registry })]),
+      } as unknown as SourceTracking);
+
+    const members = (cs: ComponentSet): string[] =>
+      cs
+        .getSourceComponents()
+        .toArray()
+        .map((c) => `${c.type.name}:${c.fullName}`)
+        .sort();
+
+    it('adds the peers a changed D360 component deploys with', async () => {
+      const cs = await fromLocalChanges([join(d360Dir, 'dataLakeObjects')]);
+
+      expect(members(cs)).to.deep.equal(['DataLakeObject:myDlo__dll', 'DataModelObject:default.myDmo__dlm']);
+    });
+
+    it('keeps the peers out of the manifest', async () => {
+      const cs = await fromLocalChanges([join(d360Dir, 'dataLakeObjects')]);
+
+      const { types } = (await cs.getObject()).Package;
+      expect(types.map((t) => `${t.name}:${t.members.join(',')}`)).to.deep.equal(['DataLakeObject:myDlo__dll']);
     });
   });
 });

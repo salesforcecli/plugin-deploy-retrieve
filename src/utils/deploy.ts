@@ -24,6 +24,7 @@ import {
   ComponentStatus,
   DeployResult,
   DestructiveChangesType,
+  expandD360ComponentSet,
   FileResponseSuccess,
   MetadataApiDeploy,
   MetadataApiDeployOptions,
@@ -97,7 +98,8 @@ export async function buildComponentSet(opts: Partial<DeployOptions>, stl?: Sour
       cs.apiVersion = opts['api-version'];
       cs.sourceApiVersion = opts['api-version'];
     }
-    return cs;
+    // D360 local changes are listed with the peers they deploy together with, as the deploy sends them.
+    return expandD360ComponentSet(cs, stl.registry);
   }
 
   return ComponentSetBuilder.build({
