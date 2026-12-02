@@ -24,6 +24,7 @@ import {
   ForceIgnore,
   MetadataResolver,
   VirtualTreeContainer,
+  MetadataComponent,
   MetadataType,
   SourceComponent,
   RegistryAccess,
@@ -160,11 +161,40 @@ export const compileResults = ({
     return {};
   };
 
+  // A D360 component requested as `<dataspace>.<name>` is stored locally under its bare `<name>`, and is
+  // in the set without a manifest entry of its own. The deploy sends that file under the requested name.
+  const sentWithoutManifestEntry = componentSet
+    .getSourceComponents()
+    .toArray()
+    .filter((sc) => componentSet.isWithoutManifestEntry(sc));
+  const findLocalSourceFor = (cmp: MetadataComponent): SourceComponent | undefined =>
+    sentWithoutManifestEntry.find((sc) => sc.type.name === cmp.type.name && cmp.fullName.endsWith(`.${sc.fullName}`));
+  const requestedByDataspace = new Map<string, SourceComponent>(
+    componentSet
+      .toArray()
+      .filter((c) => !sourceBackedComponents.has(makeKey(c)))
+      .flatMap((c) => {
+        const local = findLocalSourceFor(c);
+        return local ? [[makeKey(c), local] as const] : [];
+      })
+  );
+  const servesDataspaceRequest = new Set([...requestedByDataspace.values()].map(makeKey));
+
   const actionableFiles = componentSet
     .filter((f) => f.fullName !== '*')
     .toArray()
+    // listed under the `<dataspace>.<name>` it is sent for, not a second time under its bare name
+    .filter((c) => !servesDataspaceRequest.has(makeKey(c)))
     .map((c) => sourceBackedComponents.get(makeKey(c)) ?? c)
     .map((cmp): PreviewFile => {
+      const requestedLocal = requestedByDataspace.get(makeKey(cmp));
+      if (requestedLocal) {
+        return {
+          ...sourceComponentToPreviewFile(requestedLocal),
+          fullName: cmp.fullName,
+          operation: baseOperation,
+        };
+      }
       const maybeSourceBackedComponent = sourceBackedComponents.get(makeKey(cmp)) ?? cmp;
       if ('xml' in maybeSourceBackedComponent) {
         // source backed components exist locally

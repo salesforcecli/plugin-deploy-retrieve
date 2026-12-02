@@ -13,13 +13,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import { join } from 'node:path';
 import { stripVTControlCharacters } from 'node:util';
 import { expect } from 'chai';
 import sinon from 'sinon';
-import { ComponentSet, SourceComponent, TransportPlan } from '@salesforce/source-deploy-retrieve';
+import { ComponentSet, RegistryAccess, SourceComponent, TransportPlan } from '@salesforce/source-deploy-retrieve';
 import { ForceIgnore } from '@salesforce/source-deploy-retrieve';
 import { Ux } from '@salesforce/sf-plugins-core';
-import { compileResults, printTables, PreviewResult } from '../../src/utils/previewOutput.js';
+import { compileResults, PreviewFile, printTables, PreviewResult } from '../../src/utils/previewOutput.js';
 import { exampleSourceComponent } from './testConsts.js';
 
 const plan: TransportPlan = {
@@ -143,5 +144,89 @@ describe('previewOutput transport plan', () => {
 
       expect(loggedLines(logStub).some((line) => line.includes('Operations ['))).to.be.false;
     });
+  });
+});
+
+const projectPath = join('/', 'project');
+const d360Dir = join(projectPath, 'force-app', 'main', 'default', 'd360');
+const registry = new RegistryAccess();
+
+const makeComponent = (typeName: string, name: string, relativeDir: string): SourceComponent =>
+  new SourceComponent({
+    name,
+    type: registry.getTypeByName(typeName),
+    content: join(d360Dir, relativeDir, `${name.split('.').pop()!}.json`),
+  });
+
+const dlo = makeComponent('DataLakeObject', 'myDlo__dll', 'dataLakeObjects');
+const dmo = makeComponent('DataModelObject', 'default.myDmo__dlm', join('dataspace', 'default', 'dataModelObjects'));
+
+const preview = (componentSet: ComponentSet, filesWithConflicts = new Set<string>()): PreviewFile[] =>
+  compileResults({
+    componentSet,
+    projectPath,
+    filesWithConflicts,
+    forceIgnore: new ForceIgnore(),
+    baseOperation: 'deploy',
+  }).toDeploy;
+
+const summarize = (files: PreviewFile[]): string[] =>
+  files.map((f) => `${f.type}:${f.fullName}:${f.projectRelativePath ?? ''}`).sort();
+
+describe('compileResults for D360 components', () => {
+  it('lists a <dataspace>.<name> request once, under that name, with the local file it sends', () => {
+    const cs = new ComponentSet(undefined, registry);
+    cs.add({ type: dlo.type, fullName: 'default.myDlo__dll' });
+    cs.addWithoutManifestEntry(dlo);
+
+    expect(summarize(preview(cs))).to.deep.equal([
+      `DataLakeObject:default.myDlo__dll:${join(
+        'force-app',
+        'main',
+        'default',
+        'd360',
+        'dataLakeObjects',
+        'myDlo__dll.json'
+      )}`,
+    ]);
+  });
+
+  it('lists the peers sent with a <dataspace>.<name> request under their own names', () => {
+    const cs = new ComponentSet(undefined, registry);
+    cs.add({ type: dlo.type, fullName: 'default.myDlo__dll' });
+    cs.addWithoutManifestEntry(dlo);
+    cs.addWithoutManifestEntry(dmo);
+
+    expect(preview(cs).map((f) => `${f.type}:${f.fullName}`)).to.have.members([
+      'DataLakeObject:default.myDlo__dll',
+      'DataModelObject:default.myDmo__dlm',
+    ]);
+  });
+
+  it('reports a conflict on the local file sent for a <dataspace>.<name> request', () => {
+    const cs = new ComponentSet(undefined, registry);
+    cs.add({ type: dlo.type, fullName: 'default.myDlo__dll' });
+    cs.addWithoutManifestEntry(dlo);
+
+    const result = compileResults({
+      componentSet: cs,
+      projectPath,
+      filesWithConflicts: new Set([dlo.content!]),
+      forceIgnore: new ForceIgnore(),
+      baseOperation: 'deploy',
+    });
+    expect(result.conflicts.map((f) => f.fullName)).to.deep.equal(['default.myDlo__dll']);
+    expect(result.toDeploy).to.deep.equal([]);
+  });
+
+  it('lists a component requested by its bare name as before', () => {
+    const cs = new ComponentSet(undefined, registry);
+    cs.add(dlo);
+    cs.addWithoutManifestEntry(dmo);
+
+    expect(preview(cs).map((f) => `${f.type}:${f.fullName}`)).to.have.members([
+      'DataLakeObject:myDlo__dll',
+      'DataModelObject:default.myDmo__dlm',
+    ]);
   });
 });
