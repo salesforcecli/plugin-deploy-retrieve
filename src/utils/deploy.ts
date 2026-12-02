@@ -24,7 +24,6 @@ import {
   ComponentStatus,
   DeployResult,
   DestructiveChangesType,
-  expandD360ComponentSet,
   FileResponseSuccess,
   MetadataApiDeploy,
   MetadataApiDeployOptions,
@@ -98,12 +97,11 @@ export async function buildComponentSet(opts: Partial<DeployOptions>, stl?: Sour
       cs.apiVersion = opts['api-version'];
       cs.sourceApiVersion = opts['api-version'];
     }
-    // D360 local changes are listed with the peers they deploy together with, as the deploy sends them.
-    return expandD360ComponentSet(cs, stl.registry);
+    return cs;
   }
 
   return ComponentSetBuilder.build({
-    // Data Cloud components are built with the peers they deploy together with.
+    // D360 components are built with the peers they deploy together with.
     forDeploy: true,
     apiversion: opts['api-version'],
     sourceapiversion: await getSourceApiVersion(),

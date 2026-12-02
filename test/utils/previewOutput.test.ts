@@ -20,7 +20,7 @@ import sinon from 'sinon';
 import { ComponentSet, RegistryAccess, SourceComponent, TransportPlan } from '@salesforce/source-deploy-retrieve';
 import { ForceIgnore } from '@salesforce/source-deploy-retrieve';
 import { Ux } from '@salesforce/sf-plugins-core';
-import { compileResults, PreviewFile, printTables, PreviewResult } from '../../src/utils/previewOutput.js';
+import { compileResults, printTables, PreviewResult } from '../../src/utils/previewOutput.js';
 import { exampleSourceComponent } from './testConsts.js';
 
 const plan: TransportPlan = {
@@ -148,85 +148,70 @@ describe('previewOutput transport plan', () => {
 });
 
 const projectPath = join('/', 'project');
-const d360Dir = join(projectPath, 'force-app', 'main', 'default', 'd360');
 const registry = new RegistryAccess();
 
-const makeComponent = (typeName: string, name: string, relativeDir: string): SourceComponent =>
+const makeComponent = (typeName: string, name: string, relativePath: string): SourceComponent =>
   new SourceComponent({
     name,
     type: registry.getTypeByName(typeName),
-    content: join(d360Dir, relativeDir, `${name.split('.').pop()!}.json`),
+    content: join(projectPath, 'force-app', relativePath),
   });
 
-const dlo = makeComponent('DataLakeObject', 'myDlo__dll', 'dataLakeObjects');
-const dmo = makeComponent('DataModelObject', 'default.myDmo__dlm', join('dataspace', 'default', 'dataModelObjects'));
+describe('compileResults lists what a deploy sends', () => {
+  const requested = makeComponent('ApexClass', 'MyClass', join('classes', 'MyClass.cls'));
+  // Sent by the deploy, though not in the set: a peer, and a component sent under another name than its file.
+  const peer = makeComponent('ApexClass', 'Peer', join('classes', 'Peer.cls'));
+  const renamed = makeComponent('ApexClass', 'Sent', join('classes', 'Local.cls'));
 
-const preview = (componentSet: ComponentSet, filesWithConflicts = new Set<string>()): PreviewFile[] =>
-  compileResults({
-    componentSet,
-    projectPath,
-    filesWithConflicts,
-    forceIgnore: new ForceIgnore(),
-    baseOperation: 'deploy',
-  }).toDeploy;
+  const setSending = (...sent: SourceComponent[]): ComponentSet => {
+    const cs = new ComponentSet([requested], registry);
+    sinon.stub(cs, 'getComponentsToDeploy').returns([requested, ...sent]);
+    return cs;
+  };
 
-const summarize = (files: PreviewFile[]): string[] =>
-  files.map((f) => `${f.type}:${f.fullName}:${f.projectRelativePath ?? ''}`).sort();
+  afterEach(() => sinon.restore());
 
-describe('compileResults for D360 components', () => {
-  it('lists a <dataspace>.<name> request once, under that name, with the local file it sends', () => {
-    const cs = new ComponentSet(undefined, registry);
-    cs.add({ type: dlo.type, fullName: 'default.myDlo__dll' });
-    cs.addWithoutManifestEntry(dlo);
+  it('lists every component the deploy sends, under the name it is sent under, with its local file', () => {
+    const result = compileResults({
+      componentSet: setSending(peer, renamed),
+      projectPath,
+      filesWithConflicts: new Set(),
+      forceIgnore,
+      baseOperation: 'deploy',
+    });
 
-    expect(summarize(preview(cs))).to.deep.equal([
-      `DataLakeObject:default.myDlo__dll:${join(
-        'force-app',
-        'main',
-        'default',
-        'd360',
-        'dataLakeObjects',
-        'myDlo__dll.json'
-      )}`,
+    expect(result.toDeploy.map((f) => `${f.fullName}:${f.projectRelativePath ?? ''}`)).to.deep.equal([
+      `MyClass:${join('force-app', 'classes', 'MyClass.cls')}`,
+      `Peer:${join('force-app', 'classes', 'Peer.cls')}`,
+      `Sent:${join('force-app', 'classes', 'Local.cls')}`,
     ]);
   });
 
-  it('lists the peers sent with a <dataspace>.<name> request under their own names', () => {
-    const cs = new ComponentSet(undefined, registry);
-    cs.add({ type: dlo.type, fullName: 'default.myDlo__dll' });
-    cs.addWithoutManifestEntry(dlo);
-    cs.addWithoutManifestEntry(dmo);
+  it('reports a conflict on the local file of a component sent under another name', () => {
+    const result = compileResults({
+      componentSet: setSending(renamed),
+      projectPath,
+      filesWithConflicts: new Set([renamed.content!]),
+      forceIgnore,
+      baseOperation: 'deploy',
+    });
 
-    expect(preview(cs).map((f) => `${f.type}:${f.fullName}`)).to.have.members([
-      'DataLakeObject:default.myDlo__dll',
-      'DataModelObject:default.myDmo__dlm',
-    ]);
+    expect(result.conflicts.map((f) => f.fullName)).to.deep.equal(['Sent']);
+    expect(result.toDeploy.map((f) => f.fullName)).to.deep.equal(['MyClass']);
   });
 
-  it('reports a conflict on the local file sent for a <dataspace>.<name> request', () => {
-    const cs = new ComponentSet(undefined, registry);
-    cs.add({ type: dlo.type, fullName: 'default.myDlo__dll' });
-    cs.addWithoutManifestEntry(dlo);
+  it('lists the set as it is for a retrieve', () => {
+    const cs = setSending(peer, renamed);
 
     const result = compileResults({
       componentSet: cs,
       projectPath,
-      filesWithConflicts: new Set([dlo.content!]),
-      forceIgnore: new ForceIgnore(),
-      baseOperation: 'deploy',
+      filesWithConflicts: new Set(),
+      forceIgnore,
+      baseOperation: 'retrieve',
     });
-    expect(result.conflicts.map((f) => f.fullName)).to.deep.equal(['default.myDlo__dll']);
-    expect(result.toDeploy).to.deep.equal([]);
-  });
 
-  it('lists a component requested by its bare name as before', () => {
-    const cs = new ComponentSet(undefined, registry);
-    cs.add(dlo);
-    cs.addWithoutManifestEntry(dmo);
-
-    expect(preview(cs).map((f) => `${f.type}:${f.fullName}`)).to.have.members([
-      'DataLakeObject:myDlo__dll',
-      'DataModelObject:default.myDmo__dlm',
-    ]);
+    expect(result.toRetrieve.map((f) => f.fullName)).to.deep.equal(['MyClass']);
+    expect((cs.getComponentsToDeploy as sinon.SinonStub).called).to.equal(false);
   });
 });
