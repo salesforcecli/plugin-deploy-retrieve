@@ -160,9 +160,11 @@ export const compileResults = ({
     return {};
   };
 
-  const actionableFiles = componentSet
+  // A deploy can send more than the set holds, and under other names, so list what it sends.
+  const members = baseOperation === 'deploy' ? componentSet.getComponentsToDeploy() : componentSet.toArray();
+
+  const actionableFiles = members
     .filter((f) => f.fullName !== '*')
-    .toArray()
     .map((c) => sourceBackedComponents.get(makeKey(c)) ?? c)
     .map((cmp): PreviewFile => {
       const maybeSourceBackedComponent = sourceBackedComponents.get(makeKey(cmp)) ?? cmp;
