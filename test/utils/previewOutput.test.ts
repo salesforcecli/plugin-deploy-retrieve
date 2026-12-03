@@ -13,10 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import { join } from 'node:path';
 import { stripVTControlCharacters } from 'node:util';
 import { expect } from 'chai';
 import sinon from 'sinon';
-import { ComponentSet, SourceComponent, TransportPlan } from '@salesforce/source-deploy-retrieve';
+import { ComponentSet, RegistryAccess, SourceComponent, TransportPlan } from '@salesforce/source-deploy-retrieve';
 import { ForceIgnore } from '@salesforce/source-deploy-retrieve';
 import { Ux } from '@salesforce/sf-plugins-core';
 import { compileResults, printTables, PreviewResult } from '../../src/utils/previewOutput.js';
@@ -143,5 +144,74 @@ describe('previewOutput transport plan', () => {
 
       expect(loggedLines(logStub).some((line) => line.includes('Operations ['))).to.be.false;
     });
+  });
+});
+
+const projectPath = join('/', 'project');
+const registry = new RegistryAccess();
+
+const makeComponent = (typeName: string, name: string, relativePath: string): SourceComponent =>
+  new SourceComponent({
+    name,
+    type: registry.getTypeByName(typeName),
+    content: join(projectPath, 'force-app', relativePath),
+  });
+
+describe('compileResults lists what a deploy sends', () => {
+  const requested = makeComponent('ApexClass', 'MyClass', join('classes', 'MyClass.cls'));
+  // Sent by the deploy, though not in the set: a peer, and a component sent under another name than its file.
+  const peer = makeComponent('ApexClass', 'Peer', join('classes', 'Peer.cls'));
+  const renamed = makeComponent('ApexClass', 'Sent', join('classes', 'Local.cls'));
+
+  const setSending = (...sent: SourceComponent[]): ComponentSet => {
+    const cs = new ComponentSet([requested], registry);
+    sinon.stub(cs, 'getComponentsToDeploy').returns([requested, ...sent]);
+    return cs;
+  };
+
+  afterEach(() => sinon.restore());
+
+  it('lists every component the deploy sends, under the name it is sent under, with its local file', () => {
+    const result = compileResults({
+      componentSet: setSending(peer, renamed),
+      projectPath,
+      filesWithConflicts: new Set(),
+      forceIgnore,
+      baseOperation: 'deploy',
+    });
+
+    expect(result.toDeploy.map((f) => `${f.fullName}:${f.projectRelativePath ?? ''}`)).to.deep.equal([
+      `MyClass:${join('force-app', 'classes', 'MyClass.cls')}`,
+      `Peer:${join('force-app', 'classes', 'Peer.cls')}`,
+      `Sent:${join('force-app', 'classes', 'Local.cls')}`,
+    ]);
+  });
+
+  it('reports a conflict on the local file of a component sent under another name', () => {
+    const result = compileResults({
+      componentSet: setSending(renamed),
+      projectPath,
+      filesWithConflicts: new Set([renamed.content!]),
+      forceIgnore,
+      baseOperation: 'deploy',
+    });
+
+    expect(result.conflicts.map((f) => f.fullName)).to.deep.equal(['Sent']);
+    expect(result.toDeploy.map((f) => f.fullName)).to.deep.equal(['MyClass']);
+  });
+
+  it('lists the set as it is for a retrieve', () => {
+    const cs = setSending(peer, renamed);
+
+    const result = compileResults({
+      componentSet: cs,
+      projectPath,
+      filesWithConflicts: new Set(),
+      forceIgnore,
+      baseOperation: 'retrieve',
+    });
+
+    expect(result.toRetrieve.map((f) => f.fullName)).to.deep.equal(['MyClass']);
+    expect((cs.getComponentsToDeploy as sinon.SinonStub).called).to.equal(false);
   });
 });
