@@ -1,3 +1,9 @@
+## [4.4.8](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.7...4.4.8) (2026-12-03)
+
+### Bug Fixes
+
+- bump SDR ([#1715](https://github.com/salesforcecli/plugin-deploy-retrieve/issues/1715)) ([75aa937](https://github.com/salesforcecli/plugin-deploy-retrieve/commit/75aa93752b2d0d2d19ff711521654de0f1e10c56))
+
 ## [4.4.7](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.6...4.4.7) (2026-11-30)
 
 ### Bug Fixes
