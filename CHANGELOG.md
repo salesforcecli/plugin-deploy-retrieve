@@ -1,3 +1,9 @@
+## [4.4.10](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.9...4.4.10) (2026-12-04)
+
+### Bug Fixes
+
+- **deps:** bump websocket-driver from 0.8.1 to 0.8.3 ([adae11d](https://github.com/salesforcecli/plugin-deploy-retrieve/commit/adae11d07779c87b6daeb0c10cb4a03c0ffe4317))
+
 ## [4.4.9](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.8...4.4.9) (2026-12-04)
 
 ### Bug Fixes
