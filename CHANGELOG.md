@@ -1,3 +1,9 @@
+## [4.4.9](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.8...4.4.9) (2026-12-04)
+
+### Bug Fixes
+
+- **deps:** bump cross-spawn from 7.0.6 to 7.1.2 ([8a1f41e](https://github.com/salesforcecli/plugin-deploy-retrieve/commit/8a1f41e8d195b0f56d2f68c309dfb402cd8aef3d))
+
 ## [4.4.8](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.7...4.4.8) (2026-12-03)
 
 ### Bug Fixes
