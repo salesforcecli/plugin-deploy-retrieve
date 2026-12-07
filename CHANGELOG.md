@@ -1,3 +1,27 @@
+## [4.4.11](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.10...4.4.11) (2026-12-05)
+
+### Bug Fixes
+
+- **deps:** bump ws from 8.22.0 to 8.23.1 ([0a9ce7c](https://github.com/salesforcecli/plugin-deploy-retrieve/commit/0a9ce7ce8e6268835d04e87a3e39686df792b57d))
+
+## [4.4.10](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.9...4.4.10) (2026-12-04)
+
+### Bug Fixes
+
+- **deps:** bump websocket-driver from 0.8.1 to 0.8.3 ([adae11d](https://github.com/salesforcecli/plugin-deploy-retrieve/commit/adae11d07779c87b6daeb0c10cb4a03c0ffe4317))
+
+## [4.4.9](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.8...4.4.9) (2026-12-04)
+
+### Bug Fixes
+
+- **deps:** bump cross-spawn from 7.0.6 to 7.1.2 ([8a1f41e](https://github.com/salesforcecli/plugin-deploy-retrieve/commit/8a1f41e8d195b0f56d2f68c309dfb402cd8aef3d))
+
+## [4.4.8](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.7...4.4.8) (2026-12-03)
+
+### Bug Fixes
+
+- bump SDR ([#1715](https://github.com/salesforcecli/plugin-deploy-retrieve/issues/1715)) ([75aa937](https://github.com/salesforcecli/plugin-deploy-retrieve/commit/75aa93752b2d0d2d19ff711521654de0f1e10c56))
+
 ## [4.4.7](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.6...4.4.7) (2026-11-30)
 
 ### Bug Fixes
