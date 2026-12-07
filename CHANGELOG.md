@@ -1,3 +1,5 @@
+## [4.4.12](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.11...4.4.12) (2026-12-07)
+
 ## [4.4.11](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.10...4.4.11) (2026-12-05)
 
 ### Bug Fixes
