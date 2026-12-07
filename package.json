@@ -21,9 +21,6 @@
     "ansis": "^3.17.0",
     "terminal-link": "^3.0.0"
   },
-  "resolutions": {
-    "@salesforce/source-deploy-retrieve": "13.16.1"
-  },
   "devDependencies": {
     "@oclif/plugin-command-snapshot": "^6.0.12",
     "@salesforce/cli-plugins-testkit": "^5.3.93",
