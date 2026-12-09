@@ -1,3 +1,9 @@
+## [4.4.13](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.12...4.4.13) (2026-12-09)
+
+### Bug Fixes
+
+- use caret range for source-deploy-retrieve ([#1724](https://github.com/salesforcecli/plugin-deploy-retrieve/issues/1724)) ([a4edb23](https://github.com/salesforcecli/plugin-deploy-retrieve/commit/a4edb23e45af2985e62c514b03071580d09ba085))
+
 ## [4.4.12](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.11...4.4.12) (2026-12-07)
 
 ## [4.4.11](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.10...4.4.11) (2026-12-05)
