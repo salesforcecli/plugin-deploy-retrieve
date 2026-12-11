@@ -56,6 +56,15 @@ export const getZipFileSize = (bytes: number): string => {
   return parseFloat(bytes.toFixed(2)) + ' ' + units[0];
 };
 
+/** Formats a duration in ms like the @oclif/multi-stage-output timers: 123ms, 2.31s, 1m 15.10s, 1h 2m. */
+export const readableTime = (ms: number): string => {
+  const seconds = (value: number): string => (Math.trunc(value * 100) / 100).toFixed(2);
+  if (ms < 1000) return `${ms}ms`;
+  if (ms < 60_000) return `${seconds(ms / 1000)}s`;
+  if (ms < 3_600_000) return `${Math.floor(ms / 60_000)}m ${seconds((ms % 60_000) / 1000)}s`;
+  return `${Math.floor(ms / 3_600_000)}h ${Math.floor((ms % 3_600_000) / 60_000)}m`;
+};
+
 /** oclif table doesn't like "interface" but likes "type".  SDR exports an interface  */
 export const getFileResponseSuccessProps = (
   s: FileResponseSuccess
