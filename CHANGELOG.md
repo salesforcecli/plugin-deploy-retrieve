@@ -1,3 +1,9 @@
+## [4.4.15](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.14...4.4.15) (2026-12-12)
+
+### Bug Fixes
+
+- **deps:** bump @salesforce/sf-plugins-core from 13.0.7 to 13.0.14 ([883ee01](https://github.com/salesforcecli/plugin-deploy-retrieve/commit/883ee01c415335f162425253479b9e86550ff613))
+
 ## [4.4.14](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.13...4.4.14) (2026-12-12)
 
 ### Bug Fixes
