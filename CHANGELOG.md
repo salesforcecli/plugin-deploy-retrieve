@@ -1,3 +1,9 @@
+## [4.4.14](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.13...4.4.14) (2026-12-12)
+
+### Bug Fixes
+
+- **deps:** bump @salesforce/source-tracking from 8.1.16 to 8.1.17 ([aa1ad90](https://github.com/salesforcecli/plugin-deploy-retrieve/commit/aa1ad909a78ecfe96faf67baa50869797c3232da))
+
 ## [4.4.13](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.12...4.4.13) (2026-12-09)
 
 ### Bug Fixes
