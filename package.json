@@ -14,7 +14,7 @@
     "@salesforce/core": "^9.6.0",
     "@salesforce/kit": "^4.0.8",
     "@salesforce/plugin-info": "^4.0.27",
-    "@salesforce/sf-plugins-core": "^13.0.7",
+    "@salesforce/sf-plugins-core": "^13.0.14",
     "@salesforce/source-deploy-retrieve": "^13.16.1",
     "@salesforce/source-tracking": "^8.1.17",
     "@salesforce/ts-types": "^3.2.0",
