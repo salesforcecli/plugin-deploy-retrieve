@@ -16,7 +16,7 @@
     "@salesforce/plugin-info": "^4.0.27",
     "@salesforce/sf-plugins-core": "^13.0.7",
     "@salesforce/source-deploy-retrieve": "^13.16.1",
-    "@salesforce/source-tracking": "^8.1.16",
+    "@salesforce/source-tracking": "^8.1.17",
     "@salesforce/ts-types": "^3.2.0",
     "ansis": "^3.17.0",
     "terminal-link": "^3.0.0"
