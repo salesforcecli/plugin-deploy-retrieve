@@ -101,6 +101,8 @@ export async function buildComponentSet(opts: Partial<DeployOptions>, stl?: Sour
   }
 
   return ComponentSetBuilder.build({
+    // D360 components are built with the peers they deploy together with.
+    forDeploy: true,
     apiversion: opts['api-version'],
     sourceapiversion: await getSourceApiVersion(),
     sourcepath: opts['source-dir'],

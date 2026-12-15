@@ -1,3 +1,23 @@
+## [4.4.15](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.14...4.4.15) (2026-12-12)
+
+### Bug Fixes
+
+- **deps:** bump @salesforce/sf-plugins-core from 13.0.7 to 13.0.14 ([883ee01](https://github.com/salesforcecli/plugin-deploy-retrieve/commit/883ee01c415335f162425253479b9e86550ff613))
+
+## [4.4.14](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.13...4.4.14) (2026-12-12)
+
+### Bug Fixes
+
+- **deps:** bump @salesforce/source-tracking from 8.1.16 to 8.1.17 ([aa1ad90](https://github.com/salesforcecli/plugin-deploy-retrieve/commit/aa1ad909a78ecfe96faf67baa50869797c3232da))
+
+## [4.4.13](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.12...4.4.13) (2026-12-09)
+
+### Bug Fixes
+
+- use caret range for source-deploy-retrieve ([#1724](https://github.com/salesforcecli/plugin-deploy-retrieve/issues/1724)) ([a4edb23](https://github.com/salesforcecli/plugin-deploy-retrieve/commit/a4edb23e45af2985e62c514b03071580d09ba085))
+
+## [4.4.12](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.11...4.4.12) (2026-12-07)
+
 ## [4.4.11](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.10...4.4.11) (2026-12-05)
 
 ### Bug Fixes
