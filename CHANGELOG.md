@@ -1,3 +1,9 @@
+## [4.4.16](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.15...4.4.16) (2026-12-16)
+
+### Bug Fixes
+
+- **deps:** bump semver from 5.7.2 to 5.7.3 ([a833579](https://github.com/salesforcecli/plugin-deploy-retrieve/commit/a8335790b6c4900c9b4febc0195fea65e7e1151b))
+
 ## [4.4.15](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.14...4.4.15) (2026-12-12)
 
 ### Bug Fixes
