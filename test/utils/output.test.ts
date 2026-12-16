@@ -26,7 +26,7 @@ import {
 } from '@salesforce/source-deploy-retrieve';
 import { Ux } from '@salesforce/sf-plugins-core';
 import { getCoverageFormattersOptions } from '../../src/utils/coverage.js';
-import { getZipFileSize } from '../../src/utils/output.js';
+import { getZipFileSize, readableTime } from '../../src/utils/output.js';
 import { DeployResultFormatter } from '../../src/formatters/deployResultFormatter.js';
 import { TestLevel } from '../../src/utils/types.js';
 import { getDeployResult } from './deployResponses.js';
@@ -690,6 +690,24 @@ describe('output util functions', () => {
     });
     it('should return correct number of GigaBytes', () => {
       expect(getZipFileSize(724_844_993_378)).to.equal('675.06 GB');
+    });
+  });
+
+  describe('readableTime', () => {
+    it('formats like the multi-stage-output timers at each unit boundary', () => {
+      const ms = [0, 999, 1000, 2319, 59_999, 60_000, 75_100, 3_599_999, 3_600_000, 3_725_000];
+      expect(ms.map(readableTime)).to.deep.equal([
+        '0ms',
+        '999ms',
+        '1.00s',
+        '2.31s',
+        '59.99s',
+        '1m 0.00s',
+        '1m 15.10s',
+        '59m 59.99s',
+        '1h 0m',
+        '1h 2m',
+      ]);
     });
   });
 });
