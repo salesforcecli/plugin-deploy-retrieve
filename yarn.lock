@@ -1383,13 +1383,13 @@
     json-stream-stringify "^3.1.7"
     tinyglobby "^0.2.17"
 
-"@salesforce/cli-plugins-testkit@^5.3.93", "@salesforce/cli-plugins-testkit@^5.3.96":
-  version "5.3.98"
-  resolved "https://registry.yarnpkg.com/@salesforce/cli-plugins-testkit/-/cli-plugins-testkit-5.3.98.tgz#338604babc89287ecf04d76d5baaf6c23747aeda"
-  integrity sha512-qriN1gD2SLugQTx6vK7uco2uF/iBUuRgktbb7+usZg/3gu2Le+uXPvxooBVfwUUR87DGjdwY5tcfo4bXKQI+wg==
+"@salesforce/cli-plugins-testkit@^5.3.93", "@salesforce/cli-plugins-testkit@^5.3.98":
+  version "5.3.101"
+  resolved "https://registry.yarnpkg.com/@salesforce/cli-plugins-testkit/-/cli-plugins-testkit-5.3.101.tgz#300d82fb8550506d4b539da8085d2ebd6b3ad3ae"
+  integrity sha512-xn5o+2GpfffcyTVf3peFI6g1LybjD9yUcf6SeTfPz1ntSLSXNENdHHcR1oRC42kkRYmpoE2CGDlXVJsv80XIqQ==
   dependencies:
-    "@salesforce/core" "^9.6.0"
-    "@salesforce/kit" "^4.0.10"
+    "@salesforce/core" "^9.6.6"
+    "@salesforce/kit" "^4.0.12"
     "@salesforce/ts-types" "^3.2.4"
     "@types/shelljs" "^0.10.0"
     debug "^4.4.3"
@@ -1424,10 +1424,10 @@
     ts-retry-promise "^0.8.1"
     zod "^4.1.12"
 
-"@salesforce/core@^9.1.10", "@salesforce/core@^9.1.11", "@salesforce/core@^9.4.1", "@salesforce/core@^9.5.0", "@salesforce/core@^9.6.0":
-  version "9.6.0"
-  resolved "https://registry.yarnpkg.com/@salesforce/core/-/core-9.6.0.tgz#7b5427beb5693c5555dbbdd900df332db9f94bd5"
-  integrity sha512-zaKpx/G5ECPPTAD/V9qHsYEXA7Q74KmuUHUyKNMDZts5L6j4SwcJOIjSkOSQQNstQQt0sbaVuY8vEUne+xYjKw==
+"@salesforce/core@^9.1.10", "@salesforce/core@^9.1.11", "@salesforce/core@^9.4.1", "@salesforce/core@^9.5.0", "@salesforce/core@^9.6.0", "@salesforce/core@^9.6.6":
+  version "9.8.3"
+  resolved "https://registry.yarnpkg.com/@salesforce/core/-/core-9.8.3.tgz#63743eec814c1b3f1bac8c494e872f256bc78213"
+  integrity sha512-irHcCqBE8GliL5j2QDmwjsWbCe5tQmxPd8p9aj9kJp1S9tVDUjKjo0hBEsW6ZrsVJZaxkukL2yYn2r1iQNfcig==
   dependencies:
     "@jsforce/jsforce-node" "^3.12.0"
     "@salesforce/kit" "^4.0.0"
@@ -1445,7 +1445,7 @@
     pino-abstract-transport "^1.2.0"
     pino-pretty "^11.3.0"
     proper-lockfile "^4.1.2"
-    semver "^7.8.0"
+    semver "^7.8.6"
     ts-retry-promise "^0.8.1"
     zod "^4.6.6"
 
@@ -1497,10 +1497,10 @@
   dependencies:
     "@salesforce/ts-types" "^2.0.12"
 
-"@salesforce/kit@^4.0.0", "@salesforce/kit@^4.0.10", "@salesforce/kit@^4.0.7", "@salesforce/kit@^4.0.8", "@salesforce/kit@^4.0.9":
-  version "4.0.10"
-  resolved "https://registry.yarnpkg.com/@salesforce/kit/-/kit-4.0.10.tgz#1d85a4d6733f1e2edc0b7aa158117716dab92a5f"
-  integrity sha512-LXCswafab7AYmpaEvjHmpI3Ueg4dk9c/vFfHSEenVyx/dF1ABlxmf8kpVyox6iRBBh3RvM5/LkQMtXUv7iSd7w==
+"@salesforce/kit@^4.0.0", "@salesforce/kit@^4.0.10", "@salesforce/kit@^4.0.12", "@salesforce/kit@^4.0.7", "@salesforce/kit@^4.0.8", "@salesforce/kit@^4.0.9":
+  version "4.0.12"
+  resolved "https://registry.yarnpkg.com/@salesforce/kit/-/kit-4.0.12.tgz#76504929b3d92e7c583990a0e8d597155c833160"
+  integrity sha512-ffGwY7wznLNh0L6y4e4OE1ed2n2sA9lRKqGsdUlY6fo05XIMlXXl0IT6XH5fwP9SIRhV3j9zTF4mdyABZ/Pv9A==
   dependencies:
     "@salesforce/ts-types" "^3.2.4"
 
@@ -1563,10 +1563,10 @@
     cli-progress "^3.12.0"
     terminal-link "^3.0.0"
 
-"@salesforce/source-deploy-retrieve@^13.14.1", "@salesforce/source-deploy-retrieve@^13.15.2", "@salesforce/source-deploy-retrieve@^13.16.1":
-  version "13.16.3"
-  resolved "https://registry.yarnpkg.com/@salesforce/source-deploy-retrieve/-/source-deploy-retrieve-13.16.3.tgz#a4ae1491b980c6a792b702e987ff44fb3386a9c9"
-  integrity sha512-JdhOrjIYwn5/VZfJdUyKZfqEfUAeYvLJC9qDmPN3LU/1/uJBTqMj+RWmVGy+fdU8ZdFyy4oHYTmramImxlnwdw==
+"@salesforce/source-deploy-retrieve@^13.15.2", "@salesforce/source-deploy-retrieve@^13.16.1", "@salesforce/source-deploy-retrieve@^13.16.3":
+  version "13.18.0"
+  resolved "https://registry.yarnpkg.com/@salesforce/source-deploy-retrieve/-/source-deploy-retrieve-13.18.0.tgz#dfe93df16314e4134ac6f82f5a6a0dc212840352"
+  integrity sha512-24CqTOOXRunUICQPXY9HwwfZ6PIfH9yA/q7txV9UDeKQRU9dVM+Zu2jFobb7rIjfu4lormdcwFY87tXfwDLaKQ==
   dependencies:
     "@salesforce/core" "^9.6.0"
     "@salesforce/kit" "^4.0.9"
@@ -1585,15 +1585,15 @@
     tar-stream "^3.2.1"
     yaml "^2.9.1"
 
-"@salesforce/source-testkit@^2.2.279":
-  version "2.2.279"
-  resolved "https://registry.yarnpkg.com/@salesforce/source-testkit/-/source-testkit-2.2.279.tgz#4f4fc3750eca7434c1abbae9f36bc9e20a3ff198"
-  integrity sha512-hmiEMsswXl9jVoiy+Uctv4YsDA6/Ild+NL7Q7TUTqKrpJQx7R1Oi8HakY/fN7aAI7F1OGbENmB/F+E4uFnOeNw==
+"@salesforce/source-testkit@^2.2.283":
+  version "2.2.283"
+  resolved "https://registry.yarnpkg.com/@salesforce/source-testkit/-/source-testkit-2.2.283.tgz#2bab048996037e3c903d36303e08c54713be88a9"
+  integrity sha512-DUwtL3v0IbXXZRRFxohn0qDIFSC69Y9sZvnEFB0IDs1PJTCwW9taa9e7mMDWcw8jDthCfHZ6eohKQ1asfjCYOg==
   dependencies:
-    "@salesforce/cli-plugins-testkit" "^5.3.96"
-    "@salesforce/core" "^9.5.0"
-    "@salesforce/kit" "^4.0.10"
-    "@salesforce/source-deploy-retrieve" "^13.14.1"
+    "@salesforce/cli-plugins-testkit" "^5.3.98"
+    "@salesforce/core" "^9.6.6"
+    "@salesforce/kit" "^4.0.12"
+    "@salesforce/source-deploy-retrieve" "^13.16.3"
     "@salesforce/ts-types" "^3.2.3"
     chai "^4.5.0"
     debug "^4.4.3"
