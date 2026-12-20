@@ -32,6 +32,7 @@ import {
 } from '../../../utils/deploy.js';
 import { DeployCache } from '../../../utils/deployCache.js';
 import { formatTransportStage } from '../../../utils/transportStage.js';
+import { readableTime } from '../../../utils/output.js';
 import { DEPLOY_STATUS_CODES_DESCRIPTIONS } from '../../../utils/errorCodes.js';
 import { ConfigVars } from '../../../configMeta.js';
 import { coverageFormattersFlag, fileOrDirFlag, testLevelFlag, testsFlag } from '../../../utils/flags.js';
@@ -261,10 +262,12 @@ export default class DeployMetadata extends SfCommand<DeployResultJson> {
 
     lifecycle.on('transportStage', (event: TransportStageEvent) => {
       const progress = formatTransportStage(event, flags['dry-run'] ? 'check' : 'upload');
-      if (progress && !this.jsonEnabled()) this.log(progress);
+      if (progress && !this.jsonEnabled()) this.spinner.pause(() => this.log(progress));
       return Promise.resolve();
     });
 
+    const prepareStartMs = Date.now();
+    this.spinner.start('Building deploy');
     const { deploy, componentSet } = await executeDeploy(
       {
         ...flags,
@@ -273,6 +276,7 @@ export default class DeployMetadata extends SfCommand<DeployResultJson> {
       },
       project
     );
+    this.spinner.stop(`done ${readableTime(Date.now() - prepareStartMs)}`);
 
     if (!deploy) {
       this.log('No changes to deploy');

@@ -16,7 +16,7 @@
 
 import { expect } from 'chai';
 import { MockTestOrgData, TestContext } from '@salesforce/core/testSetup';
-import { stubSfCommandUx } from '@salesforce/sf-plugins-core';
+import { stubSfCommandUx, stubSpinner } from '@salesforce/sf-plugins-core';
 import { Messages } from '@salesforce/core';
 import DeployMetadata from '../../../src/commands/project/deploy/start.js';
 
@@ -83,5 +83,18 @@ describe('project deploy start', () => {
       expect(warnStub.called).to.be.false;
       // do nothing, only need to assert that it warns correctly, avoid too much UT setup
     }
+  });
+
+  it('shows a spinner while it builds the deploy', async () => {
+    const spinner = stubSpinner($$.SANDBOX);
+    $$.setConfigStubContents('SfProjectJson', {
+      contents: { packageDirectories: [{ path: 'force-app', default: true }] },
+    });
+    try {
+      await DeployMetadata.run(['--source-dir', 'force-app']);
+    } catch (_e) {
+      // the deploy fails without a real org; only the spinner start matters here
+    }
+    expect(spinner.start.args).to.deep.equal([['Building deploy']]);
   });
 });
