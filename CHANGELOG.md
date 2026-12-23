@@ -1,3 +1,9 @@
+## [4.4.18](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.17...4.4.18) (2026-12-23)
+
+### Bug Fixes
+
+- **deps:** bump http-cache-semantics from 4.2.0 to 4.3.0 ([ce73183](https://github.com/salesforcecli/plugin-deploy-retrieve/commit/ce73183b4725ac8a94e268097fd0933d3958a90c))
+
 ## [4.4.17](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.16...4.4.17) (2026-12-23)
 
 ### Bug Fixes
