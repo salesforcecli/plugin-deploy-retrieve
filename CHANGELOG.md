@@ -1,3 +1,9 @@
+## [4.4.17](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.16...4.4.17) (2026-12-23)
+
+### Bug Fixes
+
+- **deps:** bump es-toolkit from 1.52.0 to 1.54.0 ([e7e61bc](https://github.com/salesforcecli/plugin-deploy-retrieve/commit/e7e61bc7852b1239e44415606c5e43ead6a087b8))
+
 ## [4.4.16](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.15...4.4.16) (2026-12-16)
 
 ### Bug Fixes
