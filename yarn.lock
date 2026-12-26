@@ -3604,10 +3604,10 @@ eslint-plugin-jsdoc@^63.3.2:
     spdx-expression-parse "^5.0.0"
     to-valid-identifier "^1.0.0"
 
-eslint-plugin-sf-plugin@^3.0.4:
-  version "3.0.4"
-  resolved "https://registry.yarnpkg.com/eslint-plugin-sf-plugin/-/eslint-plugin-sf-plugin-3.0.4.tgz#91004b5240a38d92479445897d9a0cdf39fb13cb"
-  integrity sha512-3wLqmwRaDbsGlSfooHNl2x/j6WL5MWu81JELziTb2GxxbiEvn+9g0ACHoTBti5JDjHPbCCiLv9TQOnzwl4O6wg==
+eslint-plugin-sf-plugin@^3.0.10:
+  version "3.0.10"
+  resolved "https://registry.yarnpkg.com/eslint-plugin-sf-plugin/-/eslint-plugin-sf-plugin-3.0.10.tgz#0bf8d3351ed7cb4d114f2996bf835b062f8f5dc1"
+  integrity sha512-wLV1DwDVf+fAu0sxF2ASDiUUjYfySE1n3Trm1DAs5FHkDbWIrC9AtSSA2OTQ+2Ol1WeXMyfNaPtB9sUBwoky+Q==
   dependencies:
     "@salesforce/core" "^8.23.1"
     "@typescript-eslint/utils" "^8.33.1"
