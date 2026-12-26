@@ -1615,10 +1615,10 @@
     isomorphic-git "^1.44.2"
     ts-retry-promise "^0.8.1"
 
-"@salesforce/ts-sinon@^1.4.45":
-  version "1.4.45"
-  resolved "https://registry.yarnpkg.com/@salesforce/ts-sinon/-/ts-sinon-1.4.45.tgz#e23289a7564164a0db0265383808f0f73243f075"
-  integrity sha512-7apPQcYCiY7xVNt0sSU5837m1UlTiB2sw9jyxZZmOFEY7sgvzK+R8lfIQJTSKfmX6tVuV0pgBN/CYJOA9XEGbQ==
+"@salesforce/ts-sinon@^1.4.47":
+  version "1.4.47"
+  resolved "https://registry.yarnpkg.com/@salesforce/ts-sinon/-/ts-sinon-1.4.47.tgz#9a44f74d871090efbbee7debcb4f825e94f0ae86"
+  integrity sha512-pq/ofADHu0aHEEHkiGHn9fsXjV10vrGMvg2RRzr/Ut6h6ASYC1DAQu9UfHs0rwceLFEt1oIE8xPNi0tpsI84+g==
   dependencies:
     "@salesforce/ts-types" "^2.0.12"
     sinon "^5.1.1"
