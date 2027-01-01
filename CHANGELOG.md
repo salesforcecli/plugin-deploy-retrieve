@@ -1,3 +1,9 @@
+## [4.4.19](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.18...4.4.19) (2027-01-01)
+
+### Bug Fixes
+
+- **deps:** bump @isaacs/nonrecursive-glob-match from 1.1.0 to 1.1.15 ([cb72fce](https://github.com/salesforcecli/plugin-deploy-retrieve/commit/cb72fce9f1b0aad7e18b3b57b8af3e78f0a717b8))
+
 ## [4.4.18](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.17...4.4.18) (2026-12-23)
 
 ### Bug Fixes
