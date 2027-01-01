@@ -1,3 +1,9 @@
+## [4.4.22](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.21...4.4.22) (2027-01-01)
+
+### Bug Fixes
+
+- **deps:** bump ws from 8.23.1 to 8.23.4 ([77fdc65](https://github.com/salesforcecli/plugin-deploy-retrieve/commit/77fdc652da5e2e721dd2ea622b265ed89332771a))
+
 ## [4.4.21](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.20...4.4.21) (2027-01-01)
 
 ### Bug Fixes
