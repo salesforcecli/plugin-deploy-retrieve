@@ -1,3 +1,9 @@
+## [4.4.21](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.20...4.4.21) (2027-01-01)
+
+### Bug Fixes
+
+- **deps:** bump js-yaml from 3.15.2 to 3.15.3 ([f6d2e6d](https://github.com/salesforcecli/plugin-deploy-retrieve/commit/f6d2e6d630d765d7060304e457f016af6bd45e0b))
+
 ## [4.4.20](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.19...4.4.20) (2027-01-01)
 
 ### Bug Fixes
