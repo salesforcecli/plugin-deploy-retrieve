@@ -1,3 +1,9 @@
+## [4.4.20](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.19...4.4.20) (2027-01-01)
+
+### Bug Fixes
+
+- **deps:** bump ws in /test/nuts/specialTypes/nestedLWCProject ([0e5c0f0](https://github.com/salesforcecli/plugin-deploy-retrieve/commit/0e5c0f06aee2d747940eecd2805c15ff6388540a))
+
 ## [4.4.19](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.18...4.4.19) (2027-01-01)
 
 ### Bug Fixes
