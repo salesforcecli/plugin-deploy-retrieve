@@ -1,3 +1,9 @@
+## [4.4.23](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.22...4.4.23) (2027-01-02)
+
+### Bug Fixes
+
+- **deps:** bump js-yaml in /test/nuts/specialTypes/nestedLWCProject ([9cdf898](https://github.com/salesforcecli/plugin-deploy-retrieve/commit/9cdf898216b0cc6d2dc68cc69d88c9b8fd455959))
+
 ## [4.4.22](https://github.com/salesforcecli/plugin-deploy-retrieve/compare/4.4.21...4.4.22) (2027-01-01)
 
 ### Bug Fixes
